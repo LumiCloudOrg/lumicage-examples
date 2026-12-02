@@ -41,6 +41,10 @@ function summary(input) {
     const p = timings(input.pauseMs)
     console.log(`pause: median ${ms(p.median)}, p95 ${ms(p.p95)}, p99 ${ms(p.p99)}`)
   }
+  if (Array.isArray(input.connectMs)) {
+    const c = timings(input.connectMs)
+    console.log(`resume call: median ${ms(c.median)}, p95 ${ms(c.p95)}, p99 ${ms(c.p99)}`)
+  }
   const errors = Array.isArray(input.errors) ? input.errors : []
   if (errors.length) {
     console.log("errors:")

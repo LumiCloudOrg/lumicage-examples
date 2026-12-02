@@ -1,5 +1,5 @@
-// Measure the first resume after a pause: write a nonce, pause, connect again, run node -v, read the nonce back.
-//   E2B_DOMAIN=lumicloud.dev E2B_API_KEY=... node resume.mjs [--template base] [--iterations 20] [--concurrency 1] [--timeout-ms 60000]
+// Measure the first resume after a pause: write a nonce, pause, wait, connect again, run node -v, read the nonce back.
+//   E2B_DOMAIN=lumicloud.dev E2B_API_KEY=... node resume.mjs [--template base] [--iterations 20] [--concurrency 1] [--timeout-ms 60000] [--wait-ms 30000]
 // E2B_DOMAIN unset measures E2B's own service. Uses e2b 2.64.0: `sandbox.pause()` (POST /sandboxes/{id}/pause;
 // `betaPause()` is its deprecated alias) and `Sandbox.connect(id)`, which resumes a paused sandbox
 // (POST /v2/sandboxes/{id}/connect).
@@ -7,7 +7,7 @@ import { randomUUID } from "node:crypto"
 import { parseArgs } from "node:util"
 import { Sandbox } from "e2b"
 
-const usage = "usage: node resume.mjs [--template base] [--iterations 20] [--concurrency 1] [--timeout-ms 60000]"
+const usage = "usage: node resume.mjs [--template base] [--iterations 20] [--concurrency 1] [--timeout-ms 60000] [--wait-ms 30000]"
 const file = "/home/user/resume-nonce.txt"
 
 const round = (n) => Math.round(n * 10) / 10
@@ -47,6 +47,7 @@ function parse(argv) {
         iterations: { type: "string", default: "20" },
         concurrency: { type: "string", default: "1" },
         "timeout-ms": { type: "string", default: "60000" },
+        "wait-ms": { type: "string", default: "30000" },
       },
     })
   } catch (e) {
@@ -65,10 +66,11 @@ function parse(argv) {
     iterations: integer("iterations", args.values.iterations, 1, 2000),
     concurrency: integer("concurrency", args.values.concurrency, 1, 1000),
     timeout: integer("timeout-ms", args.values["timeout-ms"], 1000, Number.MAX_SAFE_INTEGER),
+    wait: integer("wait-ms", args.values["wait-ms"], 0, 3_600_000),
   }
 }
 
-async function iteration(template, timeout, live) {
+async function iteration(template, timeout, wait, live) {
   let id
   let step = "create"
   try {
@@ -94,12 +96,15 @@ async function iteration(template, timeout, live) {
     const paused = await timed("pause", timeout, () => sandbox.pause({ requestTimeoutMs: timeout }))
     const pauseMs = round(performance.now() - pauseStart)
     if (!paused) throw new Error("pause: the sandbox was not running")
+    // An agent's sandbox stays paused between its turns; resuming the instant a pause returns measures something else.
+    await new Promise((resolve) => setTimeout(resolve, wait))
 
     step = "resume"
     const start = performance.now()
     const resumed = await timed("resume", timeout, () =>
       Sandbox.connect(id, { timeoutMs: 600_000, requestTimeoutMs: timeout }),
     )
+    const connectMs = round(performance.now() - start)
     step = "command"
     const result = await timed("command", timeout, () => resumed.commands.run("node -v", { requestTimeoutMs: timeout }))
     if (result.exitCode !== 0) throw new Error(`command: exited with ${result.exitCode}`)
@@ -109,7 +114,7 @@ async function iteration(template, timeout, live) {
     const read = await timed("read", timeout, () => resumed.files.read(file, { requestTimeoutMs: timeout }))
     if (read !== nonce) throw new Error("read: the file does not hold the nonce")
 
-    return { sample, pauseMs }
+    return { sample, pauseMs, connectMs }
   } catch (e) {
     const message = oneLine(e instanceof Error ? e.message : e)
     return { error: (message.startsWith(`${step}: `) ? message : errorLine(step, e)).slice(0, 200) }
@@ -158,7 +163,7 @@ export async function main() {
       const index = next
       next += 1
       if (index >= cfg.iterations) return
-      const out = await iteration(cfg.template, cfg.timeout, live)
+      const out = await iteration(cfg.template, cfg.timeout, cfg.wait, live)
       results[index] = out
       const n = index + 1
       if (out.error) console.error(`resume ${cfg.template} #${n}: ${out.error}`)
@@ -177,9 +182,11 @@ export async function main() {
     started_at,
     iterations: cfg.iterations,
     concurrency: cfg.concurrency,
+    waitMs: cfg.wait,
     samples: good.map((r) => r.sample),
     errors,
     pauseMs: good.map((r) => r.pauseMs),
+    connectMs: good.map((r) => r.connectMs),
   }))
 }
 
