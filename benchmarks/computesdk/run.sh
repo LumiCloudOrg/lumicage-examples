@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run ComputeSDK's sandbox TTI benchmark the way LumiCloud's status agent does.
+# Run ComputeSDK's sandbox TTI benchmark the way LumiCage's status agent does.
 #   run.sh <lumibox|e2b|daytona|modal> [default|md] [--iterations N] [--concurrency N]
 set -eu
 
@@ -130,7 +130,7 @@ started_at=$(date +%s)
 set -- env -i "PATH=$PATH" "HOME=$HOME" BENCHSDK_NO_INGEST=1
 if [ "$size_envs" ]; then set -- "$@" "$size_envs=$size_value"; fi
 case "$provider" in
-  lumibox) set -- "$@" "E2B_API_KEY=$LUMIBOX_API_KEY" "E2B_DOMAIN=${LUMIBOX_DOMAIN:-lumicloud.dev}" ;;
+  lumibox) set -- "$@" "E2B_API_KEY=$LUMIBOX_API_KEY" "E2B_DOMAIN=${LUMIBOX_DOMAIN:-lumicage.dev}" ;;
   e2b) set -- "$@" "E2B_API_KEY=$E2B_API_KEY" ;;
   daytona) set -- "$@" "DAYTONA_API_KEY=$DAYTONA_API_KEY" ;;
   modal) set -- "$@" "MODAL_TOKEN_ID=$MODAL_TOKEN_ID" "MODAL_TOKEN_SECRET=$MODAL_TOKEN_SECRET" ;;

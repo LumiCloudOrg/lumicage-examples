@@ -1,4 +1,4 @@
-// A copy of the patch LumiCloud's status agent applies (the agent's source is not public). It applies to
+// A copy of the patch LumiCage's status agent applies (the agent's source is not public). It applies to
 // benchmarks/sandbox/providers.ts of github.com/computesdk/benchmarks at
 // 34c32581e4f3181cbe82799e238564642a6cbfd9; run.sh applies it.
 // The changes to github.com/computesdk/benchmarks' benchmarks/sandbox/providers.ts the agent runs with (at 34c3258):

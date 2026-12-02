@@ -9,7 +9,7 @@ def main():
     with Sandbox.create("base", timeout=300) as sandbox:  # ends by itself after 300 seconds
         print(sandbox.commands.run("python3 -c 'print(6 * 7)'").stdout.strip())  # 42
 
-        sandbox.files.write("/home/user/hello.txt", "hello from LumiBox\n")
+        sandbox.files.write("/home/user/hello.txt", "hello from LumiCage\n")
         print(sandbox.files.read("/home/user/hello.txt").strip())
 
         sandbox.commands.run("python3 -m http.server 8000", background=True, cwd="/home/user")

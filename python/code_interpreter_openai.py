@@ -1,4 +1,4 @@
-"""An OpenAI model answers a question by writing Python that runs in a LumiBox sandbox (function calling, Responses API).
+"""An OpenAI model answers a question by writing Python that runs in a LumiCage sandbox (function calling, Responses API).
 
     export OPENAI_API_KEY=...
     python code_interpreter_openai.py "What is the 100th prime number?"

@@ -1,15 +1,15 @@
-# LumiBox examples
+# LumiCage examples
 
 [中文](README.zh-CN.md)
 
-Runnable examples for [LumiBox](https://lumicloud.ai), sandboxes for AI agents in Singapore. LumiBox serves the E2B API: the examples use E2B's own SDKs, and the same code runs on LumiBox with two environment variables.
+Runnable examples for [LumiCage](https://lumicage.com), sandboxes for AI agents in Singapore. LumiCage serves the E2B API: the examples use E2B's own SDKs, and the same code runs on LumiBox with two environment variables.
 
 ```sh
-export E2B_DOMAIN=lumicloud.dev
-export E2B_API_KEY=<your LumiBox key>   # console.lumicloud.ai → Sandbox → API keys
+export E2B_DOMAIN=lumicage.dev
+export E2B_API_KEY=<your LumiCage key>   # console.lumicloud.ai → Sandbox → API keys
 ```
 
-Code that already runs on E2B needs no other change. See [Migrating from E2B](https://lumicloud.ai/docs/migrate-from-e2b).
+Code that already runs on E2B needs no other change. See [Migrating from E2B](https://lumicage.com/docs/migrate-from-e2b). Code that sets `E2B_DOMAIN=lumicloud.dev` (the domain before the name LumiCage) keeps working.
 
 ## Examples
 
@@ -50,7 +50,7 @@ The examples that call a model also need `ANTHROPIC_API_KEY` or `OPENAI_API_KEY`
 
 ## Tests
 
-`python/test_examples.py` and `js/test.mjs` run every example's sandbox side against LumiBox. The model is replaced by a fake that returns a fixed tool call, so the tests need only `E2B_DOMAIN` and `E2B_API_KEY`. They run against LumiBox production every day.
+`python/test_examples.py` and `js/test.mjs` run every example's sandbox side against LumiCage. The model is replaced by a fake that returns a fixed tool call, so the tests need only `E2B_DOMAIN` and `E2B_API_KEY`. They run against LumiBox production every day.
 
 ```sh
 cd python && pytest -v test_examples.py
@@ -59,12 +59,12 @@ cd js && npm test
 
 ## Benchmarks
 
-[benchmarks/](benchmarks/README.md): the workloads behind [lumicloud.ai/benchmarks](https://lumicloud.ai/benchmarks) (sandbox start and resume times) and how to reproduce them.
+[benchmarks/](benchmarks/README.md): the workloads behind [lumicage.com/benchmarks](https://lumicage.com/benchmarks) (sandbox start and resume times) and how to reproduce them.
 
 ## Notes
 
-- One region: Singapore. Prices are in US dollars, charged by the second from a prepaid balance: [pricing](https://lumicloud.ai/#pricing).
-- LumiBox is a service of LUMI CLOUD PTE. LTD. and is not affiliated with E2B. E2B's SDKs are used under their Apache-2.0 license.
+- One region: Singapore. Prices are in US dollars, charged by the millisecond from a prepaid balance: [pricing](https://lumicage.com/#pricing).
+- LumiCage is a service of LUMI CLOUD PTE. LTD. (LumiCloud) and is not affiliated with E2B. E2B's SDKs are used under their Apache-2.0 license.
 
 ## License
 

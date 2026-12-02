@@ -8,7 +8,7 @@ export async function main() {
     const result = await sandbox.commands.run("python3 -c 'print(6 * 7)'")
     console.log(result.stdout.trim()) // 42
 
-    await sandbox.files.write("/home/user/hello.txt", "hello from LumiBox\n")
+    await sandbox.files.write("/home/user/hello.txt", "hello from LumiCage\n")
     console.log((await sandbox.files.read("/home/user/hello.txt")).trim())
 
     await sandbox.commands.run("python3 -m http.server 8000", { background: true, cwd: "/home/user" })

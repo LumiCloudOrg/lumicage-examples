@@ -1,4 +1,4 @@
-"""The examples' sandbox side, against a real LumiBox (E2B_DOMAIN, E2B_API_KEY). Models are replaced by fakes that
+"""The examples' sandbox side, against a real LumiCage (E2B_DOMAIN, E2B_API_KEY). Models are replaced by fakes that
 return a fixed tool call, so no model key is needed.
 
     pytest -v test_examples.py
@@ -28,7 +28,7 @@ def test_quickstart(capsys):
 
     quickstart.main()
     out = capsys.readouterr().out.splitlines()
-    assert out[0] == "42" and out[1] == "hello from LumiBox"
+    assert out[0] == "42" and out[1] == "hello from LumiCage"
 
 
 def test_pause_resume(capsys):

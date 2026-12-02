@@ -1,5 +1,5 @@
 // Measure the first resume after a pause: write a nonce, pause, wait, connect again, run node -v, read the nonce back.
-//   E2B_DOMAIN=lumicloud.dev E2B_API_KEY=... node resume.mjs [--template base] [--iterations 20] [--concurrency 1] [--timeout-ms 60000] [--wait-ms 30000]
+//   E2B_DOMAIN=lumicage.dev E2B_API_KEY=... node resume.mjs [--template base] [--iterations 20] [--concurrency 1] [--timeout-ms 60000] [--wait-ms 30000]
 // E2B_DOMAIN unset measures E2B's own service. Uses e2b 2.64.0: `sandbox.pause()` (POST /sandboxes/{id}/pause;
 // `betaPause()` is its deprecated alias) and `Sandbox.connect(id)`, which resumes a paused sandbox
 // (POST /v2/sandboxes/{id}/connect).
@@ -177,7 +177,7 @@ export async function main() {
   const errors = results.flatMap((r) => (r && r.error ? [r.error] : []))
   console.log(JSON.stringify({
     workload: "resume",
-    tool: "LumiCloudOrg/lumibox-examples benchmarks/resume.mjs",
+    tool: "LumiCloudOrg/lumicage-examples benchmarks/resume.mjs",
     template: cfg.template,
     started_at,
     iterations: cfg.iterations,

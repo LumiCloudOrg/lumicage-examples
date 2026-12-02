@@ -1,4 +1,4 @@
-// Claude answers a question by writing Python that runs in a LumiBox sandbox (tool use + code interpreter).
+// Claude answers a question by writing Python that runs in a LumiCage sandbox (tool use + code interpreter).
 //   export ANTHROPIC_API_KEY=...
 //   node code-interpreter-claude.mjs "What is the 100th prime number?"
 import Anthropic from "@anthropic-ai/sdk"

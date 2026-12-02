@@ -1,4 +1,4 @@
-// The same statistics as LumiCloud's status page, which computes them the way ComputeSDK's benchmarks do
+// The same statistics as LumiCage's status page, which computes them the way ComputeSDK's benchmarks do
 // (github.com/computesdk/benchmarks packages/benchsdk-runner/src/scoring.ts and benchmarks/src/util/stats.ts at 34c3258).
 //   node stats.mjs < out.json
 //   node stats.mjs --runs [--days N]
@@ -60,7 +60,7 @@ const order = (list, v) => {
 }
 
 async function runs(days) {
-  const url = new URL("https://status.lumicloud.uk/api/bench/runs.json")
+  const url = new URL("https://status.lumicage.com/api/bench/runs.json")
   if (days !== undefined) url.searchParams.set("days", String(days))
   const response = await fetch(url)
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`)

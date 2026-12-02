@@ -25,7 +25,7 @@ if [ $status -ne 0 ]; then
   tail -c 3000 "$log" | sed 's/[<>&]//g' > "$log.tail"
   curl -s -o /dev/null "https://api.telegram.org/bot$TELEGRAM_TOKEN/sendMessage" \
     --data-urlencode "chat_id=$TELEGRAM_CHAT" \
-    --data-urlencode "text=LumiBox examples: daily compatibility run failed on $(hostname) ($log)
+    --data-urlencode "text=LumiCage examples: daily compatibility run failed on $(hostname) ($log)
 $(cat "$log.tail")"
   rm -f "$log.tail"
 fi

@@ -1,4 +1,4 @@
-"""Claude answers a question by writing Python that runs in a LumiBox sandbox (tool use + code interpreter).
+"""Claude answers a question by writing Python that runs in a LumiCage sandbox (tool use + code interpreter).
 
     export ANTHROPIC_API_KEY=...
     python code_interpreter_claude.py "What is the 100th prime number?"

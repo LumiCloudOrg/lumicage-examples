@@ -1,4 +1,4 @@
-// The examples' sandbox side, against a real LumiBox (E2B_DOMAIN, E2B_API_KEY). The model is replaced by a fake that
+// The examples' sandbox side, against a real LumiCage (E2B_DOMAIN, E2B_API_KEY). The model is replaced by a fake that
 // returns a fixed tool call, so no model key is needed.
 //   npm test
 import assert from "node:assert/strict"
@@ -50,7 +50,7 @@ test("parallel eval", async () => {
 })
 
 test("browser", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "lumibox-"))
+  const dir = mkdtempSync(join(tmpdir(), "lumicage-"))
   process.chdir(dir)
   const sandbox = await Sandbox.create("browser", { timeoutMs: 300_000 })
   try {
