@@ -57,6 +57,10 @@ cd python && pytest -v test_examples.py
 cd js && npm test
 ```
 
+## Benchmarks
+
+[benchmarks/](benchmarks/README.md): the workloads behind [lumicloud.ai/benchmarks](https://lumicloud.ai/benchmarks) (sandbox start and resume times) and how to reproduce them.
+
 ## Notes
 
 - One region: Singapore. Prices are in US dollars, charged by the second from a prepaid balance: [pricing](https://lumicloud.ai/#pricing).

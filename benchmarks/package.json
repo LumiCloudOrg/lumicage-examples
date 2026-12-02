@@ -1,0 +1,8 @@
+{
+  "name": "lumibox-benchmarks",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "e2b": "2.64.0"
+  }
+}

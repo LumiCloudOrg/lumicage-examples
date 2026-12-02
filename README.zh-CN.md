@@ -57,6 +57,10 @@ cd python && pytest -v test_examples.py
 cd js && npm test
 ```
 
+## 基准测试
+
+[benchmarks/](benchmarks/README.md)（英文）：[lumicloud.ai/benchmarks](https://lumicloud.ai/benchmarks) 背后的工作负载（沙箱启动与恢复时间）及复现方法。
+
 ## 说明
 
 - 单一地区：新加坡。价格以美元计，从预付余额按秒扣费：[价格](https://lumicloud.ai/#pricing)。
