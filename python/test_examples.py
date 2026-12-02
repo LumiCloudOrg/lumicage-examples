@@ -4,6 +4,7 @@ return a fixed tool call, so no model key is needed.
     pytest -v test_examples.py
 """
 import asyncio
+import csv
 import json
 from types import SimpleNamespace as NS
 
@@ -14,6 +15,8 @@ from e2b_code_interpreter import Sandbox as CodeSandbox
 import claude_code
 import code_interpreter_claude
 import code_interpreter_openai
+import coding_agent
+import data_analysis
 import parallel_eval
 import browser_playwright
 
@@ -162,3 +165,99 @@ def test_no_internet():
     with Sandbox.create("base", timeout=60, allow_internet_access=False) as s:
         r = s.commands.run("curl -sS -m 5 -o /dev/null https://example.com || echo blocked")
         assert "blocked" in r.stdout
+
+
+ANALYSIS = """import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('/home/user/sales.csv')
+df['month'] = pd.to_datetime(df['month'])
+df[df['month'].dt.year == 2025].groupby('region')['revenue'].sum().plot(kind='bar')
+plt.ylabel('revenue')
+plt.tight_layout()
+plt.show()
+print(df[df.region == "North"].revenue.sum())
+"""
+
+
+def _text(text):
+    return NS(type="text", text=text)
+
+
+def _tool(id_, name, input_):
+    return NS(type="tool_use", id=id_, name=name, input=input_)
+
+
+class FakeAnalyst:
+    """Asks for one pandas analysis, then answers with the first line of output."""
+
+    def __init__(self):
+        self.messages = NS(create=self.create)
+        self.calls = 0
+
+    def create(self, **kw):
+        self.calls += 1
+        if self.calls == 1:
+            return NS(stop_reason="tool_use", content=[_tool("a1", "run_python", {"code": ANALYSIS})])
+        result = kw["messages"][-1]["content"][0]
+        assert result["type"] == "tool_result" and result["tool_use_id"] == "a1"
+        return NS(stop_reason="end_turn", content=[_text(result["content"].splitlines()[0])])
+
+
+def test_data_analysis(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    answer = data_analysis.main("north revenue?", FakeAnalyst())
+    with data_analysis.CSV.open() as f:
+        expected = sum(int(row["revenue"]) for row in csv.DictReader(f) if row["region"] == "North")
+    assert int(answer) == expected
+    assert (tmp_path / "chart_1.png").read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+
+
+_cart_source = (coding_agent.PROJECT / "shopcart" / "cart.py").read_text()
+FIXED_CART = _cart_source.replace("(1 - discount_percent)", "(1 - discount_percent / 100)")
+assert FIXED_CART != _cart_source
+
+NOTE = "The discount is a percent, but the code treats it as a fraction.\n"
+
+
+class FakeCoder:
+    """Looks at the failure, writes a note, then resumes and fixes the bug."""
+
+    def __init__(self):
+        self.messages = NS(create=self.create)
+        self.calls = 0
+
+    def create(self, **kw):
+        self.calls += 1
+        if self.calls == 1:
+            return NS(stop_reason="tool_use", content=[_tool("c1", "run_command", {"command": "python3 -m pytest -q"})])
+        result = kw["messages"][-1]["content"][0]
+        if self.calls == 2:
+            assert result["tool_use_id"] == "c1" and "1 failed" in result["content"]
+            return NS(
+                stop_reason="tool_use",
+                content=[_tool("c2", "write_file", {"path": "NOTES.md", "content": NOTE})],
+            )
+        if self.calls == 3:
+            return NS(stop_reason="end_turn", content=[_text("The discount is applied as a fraction instead of a percent.")])
+        if self.calls == 4:
+            assert kw["messages"][-1]["content"] == coding_agent.FIX
+            return NS(stop_reason="tool_use", content=[_tool("c4", "read_file", {"path": "NOTES.md"})])
+        if self.calls == 5:
+            assert result["tool_use_id"] == "c4" and result["content"] == NOTE
+            return NS(
+                stop_reason="tool_use",
+                content=[_tool("c5", "write_file", {"path": "shopcart/cart.py", "content": FIXED_CART})],
+            )
+        if self.calls == 6:
+            return NS(stop_reason="tool_use", content=[_tool("c6", "run_command", {"command": "python3 -m pytest -q"})])
+        if self.calls == 7:
+            assert result["tool_use_id"] == "c6" and "passed" in result["content"] and "failed" not in result["content"]
+            return NS(stop_reason="end_turn", content=[_text("Fixed; the tests pass.")])
+        raise AssertionError("unexpected extra model call")
+
+
+def test_coding_agent(capsys):
+    assert coding_agent.main(FakeCoder()) is True
+    out = capsys.readouterr().out
+    assert "resumed in" in out and "tests pass" in out

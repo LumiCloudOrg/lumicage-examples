@@ -19,7 +19,9 @@ Code that already runs on E2B needs no other change. See [Migrating from E2B](ht
 | Pause and resume with memory and processes kept | [pause_resume.py](python/pause_resume.py) | | `base` |
 | Claude tool use with a code interpreter | [code_interpreter_claude.py](python/code_interpreter_claude.py) | [code-interpreter-claude.mjs](js/code-interpreter-claude.mjs) | `code-interpreter-v1` |
 | OpenAI function calling with a code interpreter | [code_interpreter_openai.py](python/code_interpreter_openai.py) | | `code-interpreter-v1` |
+| Data analysis: Claude writes pandas and matplotlib code for a CSV, charts come back as PNG | [data_analysis.py](python/data_analysis.py) | | `code-interpreter-v1` |
 | Claude Code inside a sandbox | [claude_code.py](python/claude_code.py) | | `base` |
+| Coding agent that fixes a failing test, sandbox paused between turns | [coding_agent.py](python/coding_agent.py) | | `base` |
 | Headless Chromium with Playwright over CDP | [browser_playwright.py](python/browser_playwright.py) | [browser-playwright.mjs](js/browser-playwright.mjs) | `browser` |
 | Linux desktop for computer use | [desktop.py](python/desktop.py) | | `desktop` |
 | Parallel evaluation, one sandbox per candidate | [parallel_eval.py](python/parallel_eval.py) | [parallel-eval.mjs](js/parallel-eval.mjs) | `base` |

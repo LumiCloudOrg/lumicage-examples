@@ -19,7 +19,9 @@ export E2B_API_KEY=<LumiBox 密钥>   # console.lumicloud.ai → 沙箱 → API 
 | 暂停与恢复，保留内存和进程 | [pause_resume.py](python/pause_resume.py) | | `base` |
 | Claude 工具调用 + 代码解释器 | [code_interpreter_claude.py](python/code_interpreter_claude.py) | [code-interpreter-claude.mjs](js/code-interpreter-claude.mjs) | `code-interpreter-v1` |
 | OpenAI 函数调用 + 代码解释器 | [code_interpreter_openai.py](python/code_interpreter_openai.py) | | `code-interpreter-v1` |
+| 数据分析：Claude 为 CSV 写 pandas 和 matplotlib 代码，图表以 PNG 返回 | [data_analysis.py](python/data_analysis.py) | | `code-interpreter-v1` |
 | 在沙箱中运行 Claude Code | [claude_code.py](python/claude_code.py) | | `base` |
+| 编码 agent 修复失败的测试，轮次之间暂停沙箱 | [coding_agent.py](python/coding_agent.py) | | `base` |
 | 无头 Chromium，Playwright 经 CDP 控制 | [browser_playwright.py](python/browser_playwright.py) | [browser-playwright.mjs](js/browser-playwright.mjs) | `browser` |
 | Linux 桌面，用于 computer use | [desktop.py](python/desktop.py) | | `desktop` |
 | 并行评测，每个候选一个沙箱 | [parallel_eval.py](python/parallel_eval.py) | [parallel-eval.mjs](js/parallel-eval.mjs) | `base` |
