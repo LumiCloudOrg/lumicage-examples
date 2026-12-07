@@ -63,6 +63,7 @@ cd js && npm test
 
 ## Notes
 
+- LumiCage also runs a remote MCP server: [docs](https://lumicage.com/docs/mcp), listed on [Glama](https://glama.ai/mcp/connectors/com.lumicage/sandbox).
 - One region: Singapore. Prices are in US dollars, charged by the millisecond from a prepaid balance: [pricing](https://lumicage.com/#pricing).
 - LumiCage is a service of LUMI CLOUD PTE. LTD. (LumiCloud) and is not affiliated with E2B. E2B's SDKs are used under their Apache-2.0 license.
 
