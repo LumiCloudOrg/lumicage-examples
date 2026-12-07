@@ -12,7 +12,8 @@ from playwright.sync_api import sync_playwright
 
 def title_of(sandbox: Sandbox, url: str) -> str:
     with sync_playwright() as p:
-        browser = p.chromium.connect_over_cdp("https://" + sandbox.get_host(9222))
+        headers = {"e2b-traffic-access-token": sandbox.traffic_access_token} if sandbox.traffic_access_token else {}
+        browser = p.chromium.connect_over_cdp("https://" + sandbox.get_host(9222), headers=headers)
         page = browser.contexts[0].new_page()
         page.goto(url)
         title = page.title()

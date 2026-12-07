@@ -13,6 +13,7 @@ export async function main() {
 
     await sandbox.commands.run("python3 -m http.server 8000", { background: true, cwd: "/home/user" })
     console.log(`serving at https://${sandbox.getHost(8000)}/hello.txt`)
+    if (sandbox.trafficAccessToken) console.log("needs the header e2b-traffic-access-token:", sandbox.trafficAccessToken)
   } finally {
     await sandbox.kill()
   }

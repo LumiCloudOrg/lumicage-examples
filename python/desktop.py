@@ -10,7 +10,7 @@ from e2b_desktop import Sandbox
 
 
 def main():
-    desktop = Sandbox.create(timeout=600)
+    desktop = Sandbox.create(timeout=600, network={"allow_public_traffic": True})  # the noVNC link is opened in a browser
     try:
         desktop.stream.start()
         print("watch it at", desktop.stream.get_url())

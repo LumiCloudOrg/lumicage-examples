@@ -14,6 +14,8 @@ def main():
 
         sandbox.commands.run("python3 -m http.server 8000", background=True, cwd="/home/user")
         print("serving at https://" + sandbox.get_host(8000) + "/hello.txt")
+        if sandbox.traffic_access_token:
+            print("needs the header e2b-traffic-access-token:", sandbox.traffic_access_token)
 
 
 if __name__ == "__main__":

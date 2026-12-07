@@ -5,7 +5,8 @@ import { Sandbox } from "e2b"
 import { chromium } from "playwright-core"
 
 export async function titleOf(sandbox, url) {
-  const browser = await chromium.connectOverCDP(`https://${sandbox.getHost(9222)}`)
+  const headers = sandbox.trafficAccessToken ? { 'e2b-traffic-access-token': sandbox.trafficAccessToken } : {}
+  const browser = await chromium.connectOverCDP(`https://${sandbox.getHost(9222)}`, { headers })
   try {
     const page = await browser.contexts()[0].newPage()
     await page.goto(url)
